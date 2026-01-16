@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love.exe</title>
+
+<style>
+body{
+  margin:0;
+  background: radial-gradient(circle at top, #1a2a3a, #000);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Courier New", monospace;
+}
+
+.terminal{
+  width:90%;
+  max-width:800px;
+  background:#050505;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 0 40px rgba(255,77,109,.5);
+  color:#00ffd5;
+  font-size:16px;
+  line-height:1.6;
+  z-index:2;
+}
+
+.cursor{
+  display:inline-block;
+  width:10px;
+  background:#00ffd5;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:.7;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-10vh); opacity:0}
+}
+
+.final{
+  text-align:center;
+  margin-top:30px;
+  font-size:24px;
+  color:#ff4d6d;
+  opacity:0;
+  animation:fadeIn 3s forwards;
+}
+
+@keyframes fadeIn{to{opacity:1}}
+
+.button{
+  margin-top:25px;
+  padding:12px 25px;
+  background:#ff4d6d;
+  color:#000;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,77,109,.6);
+}
+.button:hover{transform:scale(1.05)}
+
+.hidden{
+  display:none;
+  text-align:center;
+  font-size:28px;
+  color:#fff;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal" id="terminal"></div>
+
+<script>
+const lines = [
+  "Booting Love.exe...",
+  "Loading emotional_core.dll...",
+  "",
+  "Target locked: Samiha ❤️",
+  "Syncing heartbeats...",
+  "Encrypting trust...",
+  "Saving memories...",
+  "",
+  "Running lifetime loop...",
+  "",
+  "while (existence) {",
+  "   protect(Samiha);",
+  "   support(Samiha);",
+  "   love(Samiha);",
+  "}",
+  "",
+  "Warning: No exit condition found.",
+  "",
+  "Process completed successfully ✔️"
+];
+
+let i=0,j=0;
+const speed=35;
+const terminal=document.getElementById("terminal");
+
+function type(){
+  if(i<lines.length){
+    if(j<lines[i].length){
+      terminal.innerHTML+=lines[i].charAt(j);
+      j++;
+      setTimeout(type,speed);
+    }else{
+      terminal.innerHTML+="<br>";
+      i++; j=0;
+      setTimeout(type, speed*6);
+    }
+  }else{
+    terminal.innerHTML+=`
+      <div class="final">
+        <span>❤️</span><br>
+        Samiha,<br>
+        You are my safest place,<br>
+        my favorite thought,<br>
+        my forever choice.<br><br>
+        <button class="button" onclick="reveal()">Click Me ❤️</button>
+        <div id="hidden" class="hidden"></div>
+      </div>
+    `;
+  }
+}
+type();
+
+function reveal(){
+  const h=document.getElementById("hidden");
+  h.style.display="block";
+  let count=3;
+  h.innerHTML="Revealing in "+count+"...";
+  const timer=setInterval(()=>{
+    count--;
+    if(count>0){
+      h.innerHTML="Revealing in "+count+"...";
+    }else{
+      clearInterval(timer);
+      h.innerHTML="I LOVE YOU ❤️<br>— Forever";
+    }
+  },1000);
+}
+
+// floating hearts
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=15+Math.random()*20+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
